@@ -1,39 +1,22 @@
 // Create callback functions for Higher-Order Functions:
 const logEachValue = (arr) => {
-  for (let i = 0; i < arr.length; i++) {
-    console.log(`Value: ${arr[i]}, index: ${i}.`)
-  }
+  arr.forEach((val, i) => console.log(`Value: ${val}, index: ${i}.`))
 };
 
 const makePeopleHappy = (arr) => {
-  for (let i = 0; i < arr.length; i++) {
-    arr[i].isHappy = true
-  }
+  arr.forEach((val) => val.isHappy = true)
 };
 
 const getEvenNumbers = (arr) => {
-  let evenArr = [];
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] % 2 === 0) {
-      evenArr.push(arr[i]);
-    }
-  };
-  return evenArr;
+  return arr.filter(val => val % 2 === 0)
 };
+
 const doubleEveryNumber = (arr) => {
-  let doubleArr = [];
-  for (let i = 0; i < arr.length; i++) {
-    doubleArr.push(arr[i] * 2)
-  };
-  return doubleArr;
+  return arr.map(val => val * 2)
 };
 
 const convertToBooleans = (arr) => {
-  let booleanArr = [];
-  for (let i = 0; i < arr.length; i++) {
-    !arr[i] ? booleanArr.push(false) : booleanArr.push(true)
-  }
-  return booleanArr;
+  return arr.map(val => Boolean(val))
 };
 
 // Create your own Higher Order Functions:
