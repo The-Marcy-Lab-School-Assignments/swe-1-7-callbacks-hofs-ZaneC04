@@ -1,22 +1,56 @@
 // Create callback functions for Higher-Order Functions:
-const logEachValue = () => { };
+const logEachValue = (arr) => {
+  arr.forEach((val, i) => console.log(`Value: ${val}, index: ${i}.`))
+};
 
-const makePeopleHappy = () => { };
+const makePeopleHappy = (arr) => {
+  arr.forEach((val) => val.isHappy = true)
+};
 
-const getEvenNumbers = () => { };
+const getEvenNumbers = (arr) => {
+  return arr.filter(val => val % 2 === 0)
+};
 
-const doubleEveryNumber = () => { };
+const doubleEveryNumber = (arr) => {
+  return arr.map(val => val * 2)
+};
 
-const convertToBooleans = () => { };
+const convertToBooleans = (arr) => {
+  return arr.map(val => Boolean(val))
+};
 
 // Create your own Higher Order Functions:
-const myForEach = () => { };
+const myForEach = (array, callback) => {
+  for (let i = 0; i < array.length; i++) {
+    callback(array[i]);
+  }
+};
 
-const myMap = () => { };
+const myMap = (array, transform) => {
+  let transArr = [];
+  for (let i = 0; i < array.length; i++) {
+    transArr.push(transform(array[i]));
+  };
+  return transArr;
+};
 
-const myFilter = () => { };
+const myFilter = (array, test) => {
+  let filterArr = [];
+  for (let i = 0; i < array.length; i++) {
+    if (test(array[i])) {
+      filterArr.push(array[i])
+    }
+  }
+  return filterArr;
+};
 
-const myFind = () => { };
+const myFind = (array, test) => {
+  for (let i = 0; i < array.length; i++) {
+    if (test(array[i])) {
+      return array[i]
+    }
+  }
+};
 
 // Use Array.sort() and provide the correct callback sorting function:
 module.exports = {
